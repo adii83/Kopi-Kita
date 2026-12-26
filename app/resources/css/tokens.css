@@ -1,0 +1,28 @@
+@font-face {
+    font-family: Anton;
+    src: url('@fontsource/anton/files/anton-latin-400-normal.woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: Outfit;
+    src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root {
+    --ink: #162f27;
+    --coffee: #123f32;
+    --paper: #fbf6ea;
+    --cream: #fff7e8;
+    --gold: #efca88;
+    --brass: #825826;
+    --rule: #39200e33;
+    --serif: Outfit, Arial, sans-serif;
+    --display: Anton, Impact, sans-serif;
+    --orange: #ff7846;
+    --linen: #faf7f0;
+    --sans: Outfit, Arial, sans-serif;
+    --edge: clamp(20px, 6vw, 128px);
+    --speed: 220ms;
+}

@@ -1,0 +1,121 @@
+"""Run a disposable, loopback-only KopiKita browser test after Compose is installed."""
+from pathlib import Path
+from subprocess import run, check_output
+from time import sleep
+from uuid import uuid4
+from urllib.request import urlopen
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+name = 'kopikita-test-' + uuid4().hex[:12]
+setup = '''
+mkdir /tmp/test
+cp -R app bootstrap config database public resources routes tests vendor artisan composer.json composer.lock phpunit.xml /tmp/test
+cd /tmp/test
+mkdir -p storage/logs storage/framework/cache/data storage/framework/views storage/framework/sessions
+touch .env /tmp/test.sqlite
+export APP_ENV=local APP_URL=http://127.0.0.1:18089 DB_CONNECTION=sqlite DB_DATABASE=/tmp/test.sqlite SESSION_DRIVER=file CACHE_STORE=file
+export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
+php artisan migrate --force
+php artisan kedai:akun
+cd public
+exec php -S 0.0.0.0:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+'''
+url = 'http://127.0.0.1:18089'
+
+
+def click(page, label):
+    page.get_by_role('button', name=label, exact=True).first.click()
+
+
+def test(pw, credentials):
+    browser = pw.chromium.launch()
+    errors = []
+
+    def new(width=1280):
+        p = browser.new_page(viewport={'width': width, 'height': 860}, reduced_motion='reduce')
+        p.set_default_timeout(16000)
+        p.on('pageerror', lambda e: errors.append(str(e)))
+        p.on('response', lambda r: errors.append(r.status) if r.status >= 500 else None)
+        return p
+
+    def staff(role):
+        p = new()
+        p.goto(url + '/staf')
+        account = role + '@kopikita.lan'
+        p.locator('[name=email]').fill(account)
+        p.locator('[name=password]').fill(credentials[account])
+        click(p, 'Masuk')
+        p.locator('.rail').wait_for()
+        return p
+
+    try:
+        c = new(390)
+        c.goto(url + '/meja/3#menu')
+        c.locator('.table-flag').wait_for()
+        assert c.locator('.product').count() == 12
+        c.evaluate("async()=>{for(const i of document.images){i.loading='eager';await i.decode()}}")
+        assert c.request.get(url+'/panel',headers={'Accept':'application/json'}).status == 401
+        assert c.request.get(url+'/meja/101').status == 404
+        click(c, 'Pilih Kopi Susu Aren')
+        c.locator('.commit .btn').click()
+        click(c, 'Lanjut ke pembayaran')
+        assert 'Meja 3' in c.locator('.seat-note').inner_text()
+        c.locator('[name=customer]').fill('Demo')
+        c.get_by_text('Kirim pesanan ·').first.click()
+        c.locator('.journey').wait_for()
+        k = staff('kasir')
+        click(k, 'Buka shift')
+        click(k, 'Rp50.000')
+        click(k, 'Terima pembayaran')
+        k.get_by_text('Cetak struk').first.wait_for()
+        bar = staff('barista')
+        for text in ['Mulai buat', 'Siap diambil', 'Sudah diserahkan']:
+            click(bar, text)
+        click(c, '5 bintang')
+        c.locator('.rate select').select_option('Rasa')
+        click(c, 'Kirim penilaian')
+        c.get_by_text('Terima kasih untuk penilaianmu', exact=False).wait_for()
+        c.reload()
+        c.locator('.score strong').wait_for()
+        admin = staff('admin')
+        click(admin, 'Kedai')
+        admin.get_by_label('Nomor meja').select_option('3')
+        assert admin.locator('.codes a').get_attribute('href') == url+'/meja/3#menu'
+        click(admin, 'Laporan')
+        with admin.expect_download() as download:
+            admin.get_by_text('Unduh CSV').click()
+        assert '24000' in download.value.path().read_text()
+        click(k, 'Tutup shift')
+        k.get_by_text('Buka shift', exact=True).wait_for()
+        for p in [admin, k, bar]:
+            click(p, 'Keluar')
+            p.locator('[name=email]').wait_for()
+        assert not errors, errors
+        print('OK: pelanggan, kasir, barista, admin, pembayaran, status, ulasan, QR dan laporan')
+    finally:
+        browser.close()
+
+
+def main():
+    run(['docker', 'compose', 'run', '--no-deps', '-d', '--name', name,
+         '-p', '127.0.0.1:18089:8000', 'app', 'sh', '-ec', setup], cwd=root, check=True)
+    try:
+        for _ in range(90):
+            try:
+                with urlopen(url+'/up', timeout=2) as response:
+                    if response.status == 200:
+                        break
+            except OSError:
+                sleep(1)
+        else:
+            raise RuntimeError('Container pengujian tidak siap. Periksa dependensi Composer.')
+        raw = check_output(['docker', 'exec', name, 'cat', '/tmp/test/.env.akun-lokal'], text=True)
+        with sync_playwright() as pw:
+            test(pw, dict(line.split() for line in raw.splitlines()))
+    finally:
+        run(['docker', 'rm', '-f', name], check=True)
+
+
+if __name__ == '__main__':
+    main()

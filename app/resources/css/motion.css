@@ -1,0 +1,154 @@
+.splash .coffee-focus {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-radius: 18px;
+    touch-action: manipulation;
+}
+@media (prefers-reduced-motion: no-preference) {
+    #beranda {
+        --settle: cubic-bezier(0.2, 0.75, 0.23, 1);
+    }
+    .splash .coffee-focus {
+        translate: var(--drift-x, 0) var(--drift-y, 0);
+        transition:
+            translate 0.55s var(--settle),
+            scale 0.46s var(--settle),
+            rotate 0.55s var(--settle);
+    }
+    .coffee-focus img {
+        animation: coffee-arrival 0.78s var(--settle) both;
+    }
+    .feature h1 svg {
+        transform-origin: left center;
+        animation: draw-line 0.6s 0.24s var(--settle) both;
+    }
+    .ribbon svg,
+    .origin svg,
+    .kkmark img,
+    .tour svg {
+        transition: transform 0.48s var(--settle);
+    }
+    #beranda
+        :is(.roundcta, .btn, .circle, .options button, .stepper button, .bag) {
+        transition:
+            scale 0.28s var(--settle),
+            background-color 0.2s,
+            color 0.2s;
+    }
+    #beranda
+        :is(
+            .roundcta,
+            .btn,
+            .circle,
+            .options button,
+            .stepper button,
+            .bag
+        ):active:not(:disabled) {
+        scale: 0.955;
+        transition-duration: 0.11s;
+    }
+    #beranda .coffee-focus:active {
+        scale: 0.965;
+        transition-duration: 0.14s;
+    }
+    .catalog .product .picture img {
+        transition: transform 0.55s var(--settle);
+    }
+    .catalog .product:active {
+        --photo-scale: 1.035;
+    }
+    .ribbon span:active svg,
+    .origin:active svg {
+        transform: rotate(45deg);
+    }
+    .catalog .product:focus-within {
+        --photo-scale: 1.045;
+    }
+    .orderdialog[open] .recipe,
+    .orderdialog[open] .journey {
+        animation: arrive 0.32s var(--settle);
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .coffee-focus:hover {
+            scale: 1.032;
+            rotate: -1.6deg;
+        }
+        .catalog .product:hover {
+            --photo-scale: 1.06;
+        }
+        .invitation:hover .origin svg,
+        .prose:hover .origin svg,
+        .ribbon span:hover svg {
+            transform: rotate(75deg);
+        }
+        .tour:hover svg {
+            transform: translateX(4px);
+        }
+        #beranda .logo:hover img {
+            transform: rotate(-9deg) scale(1.07);
+        }
+        #beranda :is(.roundcta, .circle, .bag):hover {
+            scale: 1.035;
+        }
+    }
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .feature {
+            view-timeline: --coffee-view block;
+        }
+        .feature .splash {
+            animation: cup-depth linear both;
+            animation-timeline: --coffee-view;
+            animation-range: exit 0% exit 85%;
+        }
+        .story .portrait {
+            view-timeline: --bar-view block;
+        }
+        .story .portrait .scene {
+            animation: portrait-depth linear both;
+            animation-timeline: --bar-view;
+            animation-range: entry 0% exit 100%;
+        }
+    }
+}
+@keyframes cup-depth {
+    to {
+        translate: 0 min(3vw, 38px);
+        scale: 0.965;
+    }
+}
+@keyframes portrait-depth {
+    from {
+        scale: 1.035;
+        translate: 0 10px;
+    }
+    to {
+        scale: 1;
+        translate: 0 -10px;
+    }
+}
+@keyframes coffee-arrival {
+    from {
+        scale: 0.94;
+        rotate: -3deg;
+        opacity: 0.6;
+    }
+    to {
+        scale: 1;
+        rotate: 0deg;
+        opacity: 1;
+    }
+}
+@keyframes draw-line {
+    from {
+        scale: 0 1;
+    }
+    to {
+        scale: 1 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #beranda .roundcta:hover span {
+        transform: none;
+    }
+}

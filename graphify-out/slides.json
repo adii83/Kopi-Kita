@@ -1,0 +1,308 @@
+{
+  "nodes": [
+    {
+      "id": "tugas",
+      "label": "Tugas besar jaringan organisasi mini",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-1.png"
+    },
+    {
+      "id": "lab_ubuntu",
+      "label": "Ubuntu Server 26.04 LTS dan Docker",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-1.png"
+    },
+    {
+      "id": "lab_kasus",
+      "label": "Studi kasus per kelompok, termasuk kafe",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-2.png"
+    },
+    {
+      "id": "lab_modul",
+      "label": "Enam modul MikroTik dan pemantauan jaringan",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-2.png"
+    },
+    {
+      "id": "lab_qos",
+      "label": "Uji kecepatan iperf3 sebelum dan sesudah QoS",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-2.png"
+    },
+    {
+      "id": "lab_r1",
+      "label": "MikroTik R1 untuk NAT, firewall dan WireGuard",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "id": "lab_r2",
+      "label": "MikroTik R2 untuk DHCP, hotspot dan QoS",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "id": "lab_lan",
+      "label": "LAN staf",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "id": "lab_tamu",
+      "label": "Hotspot tamu dengan voucher",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "id": "lab_dmz",
+      "label": "DMZ terpisah untuk svc-app dan svc-infra",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "id": "lab_radius",
+      "label": "FreeRADIUS dan pengelolaan akun di daloRADIUS",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-4.png"
+    },
+    {
+      "id": "lab_dns",
+      "label": "DNS lokal untuk semua segmen",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-4.png"
+    },
+    {
+      "id": "lab_monitor",
+      "label": "Zabbix melalui SNMP dan log terpusat rsyslog",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-4.png"
+    },
+    {
+      "id": "lab_matriks",
+      "label": "Matriks akses yang diuji per aturan",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-5.png"
+    },
+    {
+      "id": "lab_izin",
+      "label": "Tamu hanya mengakses DNS dan web di DMZ, akses ke staf ditolak",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-5.png"
+    },
+    {
+      "id": "lab_gateway",
+      "label": "Traefik sebagai gerbang web",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "id": "lab_portal",
+      "label": "Portal buatan mahasiswa dengan beranda, menu layanan dan fitur studi kasus",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "id": "lab_services",
+      "label": "Nextcloud, daloRADIUS dan Uptime Kuma",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "id": "lab_db",
+      "label": "MariaDB, PostgreSQL dan Redis di jaringan internal Docker",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "id": "lab_keamanan",
+      "label": "Wajib filter MikroTik, UFW atau nftables, fail2ban dan penguatan server",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-9.png"
+    },
+    {
+      "id": "lab_saran",
+      "label": "Disarankan Proxmox Firewall, CrowdSec dan Authelia 2FA",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-9.png"
+    },
+    {
+      "id": "lab_bonus",
+      "label": "Bonus WAF dan Suricata",
+      "file_type": "image",
+      "source_file": "docs/slides/slide-9.png"
+    }
+  ],
+  "edges": [
+    {
+      "source": "tugas",
+      "target": "lab_ubuntu",
+      "relation": "menggunakan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-1.png"
+    },
+    {
+      "source": "tugas",
+      "target": "lab_kasus",
+      "relation": "menentukan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-2.png"
+    },
+    {
+      "source": "tugas",
+      "target": "lab_modul",
+      "relation": "mencakup",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-2.png"
+    },
+    {
+      "source": "lab_modul",
+      "target": "lab_qos",
+      "relation": "memerlukan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-2.png"
+    },
+    {
+      "source": "lab_modul",
+      "target": "lab_r1",
+      "relation": "menggunakan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "source": "lab_r1",
+      "target": "lab_r2",
+      "relation": "terhubung_melalui_OSPF",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "source": "lab_r2",
+      "target": "lab_lan",
+      "relation": "mengelola",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "source": "lab_r2",
+      "target": "lab_tamu",
+      "relation": "mengelola",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "source": "lab_r2",
+      "target": "lab_dmz",
+      "relation": "mengelola",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-3.png"
+    },
+    {
+      "source": "lab_tamu",
+      "target": "lab_radius",
+      "relation": "menggunakan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-4.png"
+    },
+    {
+      "source": "lab_r2",
+      "target": "lab_dns",
+      "relation": "mengarahkan_ke",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-4.png"
+    },
+    {
+      "source": "lab_modul",
+      "target": "lab_monitor",
+      "relation": "dipantau_dengan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-4.png"
+    },
+    {
+      "source": "lab_modul",
+      "target": "lab_matriks",
+      "relation": "menerapkan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-5.png"
+    },
+    {
+      "source": "lab_matriks",
+      "target": "lab_izin",
+      "relation": "membatasi",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-5.png"
+    },
+    {
+      "source": "lab_dmz",
+      "target": "lab_gateway",
+      "relation": "menampung",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "source": "lab_gateway",
+      "target": "lab_portal",
+      "relation": "mengarahkan_ke",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "source": "lab_gateway",
+      "target": "lab_services",
+      "relation": "mengarahkan_ke",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "source": "lab_ubuntu",
+      "target": "lab_db",
+      "relation": "menjalankan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-8.png"
+    },
+    {
+      "source": "tugas",
+      "target": "lab_keamanan",
+      "relation": "mewajibkan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-9.png"
+    },
+    {
+      "source": "tugas",
+      "target": "lab_saran",
+      "relation": "menyarankan",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-9.png"
+    },
+    {
+      "source": "tugas",
+      "target": "lab_bonus",
+      "relation": "memberi_bonus_untuk",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "docs/slides/slide-9.png"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

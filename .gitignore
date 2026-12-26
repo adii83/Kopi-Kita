@@ -1,0 +1,45 @@
+# Runtime, private settings and local tools
+.env
+.env.*
+!.env.example
+*.log
+*.key
+*.pem
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.sql
+*.dump
+*.bak
+auth.json
+node_modules/
+vendor/
+.agents/
+.codex/
+.playwright-cli/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+/dist/
+/app/public/photos/
+/Screenshot*.png
+/docs/*.png
+/app/storage/**
+!/app/storage/**/
+!/app/storage/**/.gitignore
+/app/bootstrap/cache/*
+!/app/bootstrap/cache/.gitignore
+
+# Keep the portable Graphify graph, viewer, report, manifest and source data.
+# Only local caches, absolute paths, backups and working files stay private.
+/graphify-out/cache/
+/graphify-out/20??-??-??/
+/graphify-out/.graphify_*
+!/graphify-out/.graphify_extract.json
+!/graphify-out/.graphify_labels.json
+/.cursor/
+!/.cursor/rules/
+!/.cursor/rules/kopikita.mdc

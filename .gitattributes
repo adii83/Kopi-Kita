@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.webp binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+graphify-out/graph.html linguist-generated=true
+graphify-out/*.json linguist-generated=true
