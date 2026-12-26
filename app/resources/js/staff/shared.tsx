@@ -1,3 +1,4 @@
+import koleksi from '../../images/koleksi.webp'
 import { Stock } from '../Stock'
 import { type FormEvent } from 'react'
 import { type Order, type Product, type Shop, statuses } from '../Cafe'
@@ -60,7 +61,7 @@ export function Thumb({ photo }: { photo: number }) {
                 <Stock index={photo - 3} />
             ) : (
                 <img
-                    src="/brand/koleksi.webp"
+                    src={koleksi}
                     alt=""
                     style={{
                         transform: 'translateX(-' + (photo * 100) / 3 + '%)',

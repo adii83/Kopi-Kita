@@ -49,4 +49,8 @@ Sampul baru berlatar kertas #FAF7F0, foto gelas bermerk kopi-susu.webp, judul An
 Gelas mengikuti mouse hingga 9 px horizontal dan 7 px vertikal. Zoom 3,2% saat disorot dan paralaks saat digulir bila browser mendukungnya. Ketuk untuk memilih Kopi Susu Aren saat tersedia. Tombol dan foto produk memberi umpan balik singkat. Hormati prefers-reduced-motion dan pertahankan kestabilan layar staf.
 
 ### 26 Desember · beranda
-Navigasi putih melayang saat gulir. Pertahankan Anton, Outfit, warna V4, monogram dan gelas. Gerak judul dan tombol menghormati preferensi minim gerakan. Bagian Cara pesan dan Ulasan melengkapi Cerita kami. Pengguna mengizinkan visual AI untuk galeri dan menu. Galeri berlabel visual konsep memakai salon.webp dan dua potongan racikan.webp. Dua belas produk menggunakan aset lokal dengan warna hangat. Tampilkan keadaan kosong untuk penilaian yang belum ada.
+Navigasi putih melayang saat gulir. Pertahankan Anton, Outfit, warna V4, monogram dan gelas. Gerak judul dan tombol menghormati preferensi minim gerakan. Bagian Cara pesan dan Ulasan melengkapi Cerita kami. Pengguna mengizinkan visual AI untuk galeri dan menu. Galeri berlabel visual konsep memakai teras-jogja.webp bersama bar.webp dan pastri.webp. Dua belas foto produk persegi 1000 × 1000 px memakai meja jati, jendela hijau dan cahaya sore Teras Jogja. Tampilkan keadaan kosong untuk penilaian yang belum ada.
+
+## 27 Desember 2026 · Teras KopiKita
+
+Teras rumah limasan dengan halaman rindang menjadi visual utama galeri dan login staf. Panel antrean dan detail sejajar saat berdampingan. Label Nomor meja berdampingan dengan pemilih, tinggi kontrol dan tombol cetak 46 px.

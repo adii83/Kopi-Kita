@@ -1,9 +1,9 @@
 # KopiKita | Titik lanjut
 
-## Mulai di sini · 26 Desember 2026
+## Mulai di sini · 27 Desember 2026
 
-- Versi aktif V4. Baca README.md untuk menjalankan hasil clone, KOPIKITA.md untuk arsitektur dan docs/SERAH-TERIMA.md untuk tahap verifikasi. Catatan lama di bawah adalah riwayat. Saat melanjutkan, perbarui ringkasan ini dan tambahkan catatan bertanggal.
-- Web siap untuk integrasi tim. TypeScript, Vite dan Playwright Chromium dengan API simulasi pernah lulus. Docker menolak akses sesi terakhir. Tes Laravel terbaru, qa/browser.py, PostgreSQL, Redis, HTTPS dan QR melalui HP masih perlu diverifikasi di mesin penerima. Jangan asumsikan akun atau container mesin lama ikut berpindah.
+- Versi aktif V4. Katalog dan galeri Teras Jogja diperbarui, lihat docs/FOTO.md. Baca README.md untuk menjalankan hasil clone, KOPIKITA.md untuk arsitektur dan docs/SERAH-TERIMA.md untuk tahap verifikasi. Catatan lama di bawah adalah riwayat. Saat melanjutkan, perbarui ringkasan ini dan tambahkan catatan bertanggal.
+- Web siap untuk integrasi tim. TypeScript, Vite dan Playwright Chromium dengan API simulasi pernah lulus. Docker lokal aktif, login staf terverifikasi. Hasil terakhir PHPUnit 6 lulus dan 3 gagal. Jangan ulangi tes RefreshDatabase sebelum memastikan koneksi pengujian terisolasi dari PostgreSQL kedai. HTTPS dan QR melalui HP perlu diverifikasi di lab. Jangan asumsikan akun atau container mesin lama ikut berpindah.
 - Penyiapan Git menambahkan petunjuk lintas asisten, peta modul, salinan slide tanpa panel peserta, serta aturan Git yang menyertakan Graphify. File lokal .env dan akun tidak boleh dikirim. Folder .git di akar tidak dapat dibuat dari sesi terbatas. Distribusi awal melalui Git bundle di dist, tanpa push dari asisten.
 - Prioritas berikutnya adalah menjalankan stack dari clone bersih, mencatat hasil tes nyata, lalu mengintegrasikan layanan teman. Jangan memperluas fitur sebelum tahap ini selesai.
 
@@ -74,3 +74,18 @@ README.md, AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/kopikita.mdc dan .gith
 
 ## 27 Desember 2026 · Verifikasi lokal dan akun demo
 Graphify terbaru setelah penyiapan konteks agent berisi 615 nodes, 939 edges, 51 communities dan `graphify query "KopiKita"` berhasil. Dokumen arsitektur, README, AGENTS, CLAUDE, GEMINI, Cursor rules dan Copilot instructions tersedia di repository. Docker lokal kini aktif, `/up`, `/`, `/staf` dan `/meja/3#menu` merespons HTTP 200. Migrasi terbaru `2026_12_26_000002_cafe_pair` sudah dijalankan ke volume lokal. Akun demo tetap privat di app/.env.akun-lokal. PHPUnit lokal berjalan 6 lulus dari 9 dan 3 gagal pada ekspektasi test lama terkait ID transaksi, tipe agregasi nominal PostgreSQL dan throttle review. Playwright dengan API simulasi sebelumnya lulus. Jangan menganggap kegagalan test tersebut sebagai hasil uji final sampai diperbaiki atau disesuaikan. Password tidak dicatat di MEMORY atau Graphify.
+
+## 27 Desember 2026 · Perbaikan akun demo
+Docker lokal memperlihatkan tabel users kosong walau app/.env.akun-lokal sudah ada. Penyebabnya perintah kedai:akun sebelumnya berhenti hanya karena file kredensial ada. Console command diperbaiki agar memeriksa database dan memulihkan akun yang hilang dengan password dari file lokal. Setelah dijalankan, admin, kasir dan barista aktif. Playwright Chromium login nyata ke http://127.0.0.1:8088/staf lulus untuk ketiga peran. Jangan kirim file app/.env.akun-lokal ke GitHub.
+
+## 27 Desember 2026 · Teras KopiKita
+
+Teras Jogja dari Studio Image menggantikan salon pada galeri dan login. Panel kasir sejajar, dropdown QR dan tombol cetak dirapikan. TypeScript, Vite dan Playwright Chromium lokal lulus untuk login admin dan kasir, panel kosong, kontrol QR 320–1440 px, pilih meja 3, media cetak serta navigasi galeri. Belum uji cetak fisik atau Safari. Tidak mengubah backend. Selanjutnya cek integrasi lab dan isolasi database uji.
+
+## 27 Desember 2026 · Katalog Teras Jogja
+
+Dua belas foto menu 1000 × 1000 px serta galeri bar dan pastri 2720 × 1530 px memakai visual konsep AI Studio Image mengikuti teras. Playwright Chromium lokal lulus pada 390 dan 1440 px untuk 12 kartu, dialog produk dan tiga slide. Aset statis saja, tanpa perubahan kode. Safari dan perangkat fisik belum diuji. Saat demo periksa cache foto di HP.
+
+## 27 Desember 2026 · Tiga foto utama
+
+Kopi Susu Aren, Matcha Susu dan Kroisan Mentega dibuat ulang dengan Studio Image. Pelanggan dan staf memakai app/resources/images/koleksi.webp melalui URL berversi Vite. TypeScript dan build lulus. Playwright Chromium 390 dan 1440 px lulus untuk 12 kartu, detail dan galeri. Thumbnail staf belum diuji langsung. Bangun ulang Vite saat deploy.

@@ -1,16 +1,14 @@
 # Aset visual KopiKita
 
-Aset lokal untuk presentasi. Hero, tiga produk awal, interior dan dua tampilan galeri memakai aset konsep AI yang sudah ada di paket KopiKita. Paket kopi dan kroisan memakai potongan racikan.webp. Gambar bukan dokumentasi kedai fisik. Ganti bila foto produk aktual tersedia.
+## 27 Desember 2026 · Menu dan galeri Teras Jogja
 
-Foto tambahan diolah dari berkas stok yang tersedia di komputer. Daftar berikut memetakan WebP di app/public/kedai ke URL sumber. Konfirmasi hak penggunaan dan kredit sebelum publikasi komersial. Panduan ada di https://unsplash.com/license.
+Seluruh foto katalog dan galeri adalah visual konsep AI dari Studio Image (Google Flow). Acuannya teras rumah limasan, meja jati, jendela hijau dan halaman rindang. Ganti dengan dokumentasi kedai aktual bila tersedia.
 
-| WebP | Sumber |
-|---|---|
-| americano | https://images.unsplash.com/photo-1495474472287-4d71bcdd2085 |
-| latte | https://images.unsplash.com/photo-1541167760496-1628856ab772 |
-| vanila | https://images.unsplash.com/photo-1461023058943-07fcbe16d735 |
-| cokelat | https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed |
-| teh | https://images.unsplash.com/photo-1556679343-c7306c1976bc |
-| kayu-manis | https://images.unsplash.com/photo-1509365465985-25d11c17e812 |
-| jeruk | https://images.unsplash.com/photo-1600271886742-f049cd451bba |
-| kukis | https://images.unsplash.com/photo-1499636136210-6f4ee915583e |
+| Lokasi dalam app | Isi | Ukuran |
+| --- | --- | --- |
+| resources/images/koleksi.webp | Kopi Susu Aren, Matcha Susu, Kroisan Mentega dari kiri ke kanan | 3000 × 1000 px |
+| public/kedai/americano.webp, latte.webp, vanila.webp, cokelat.webp, teh.webp, kayu-manis.webp, paket.webp, jeruk.webp, kukis.webp | Sembilan produk mengikuti urutan stock.json | 1000 × 1000 px per produk |
+| public/kedai/teras-jogja.webp | Teras KopiKita dan login staf | 2720 × 1530 px |
+| public/kedai/bar.webp, pastri.webp | Di balik bar serta Kopi dan kroisan | 2720 × 1530 px per gambar |
+
+Foto produk dipotong dari komposisi 2048 × 2048 px tanpa pembesaran. Vite memberi URL berversi pada koleksi.webp untuk pelanggan dan staf. Jalankan npm run build dari app setelah menggantinya. Pertahankan rasio 3 banding 1 pada koleksi.webp karena kartu pelanggan dan thumbnail staf mengambil sepertiga gambar sesuai indeks. Gelas animasi beranda dan materi identitas merek tetap memakai aset terpisah.

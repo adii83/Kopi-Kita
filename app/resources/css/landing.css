@@ -123,7 +123,7 @@ html:has(#beranda) {
 #beranda .gallery .scene {
     height: auto;
     max-height: 72dvh;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 16 / 9;
 }
 #beranda .gallery img.stock {
     object-fit: contain;

@@ -91,7 +91,7 @@ const links = [
 ]
 
 const scenes = [
-    ['Ruang KopiKita', '/brand/salon.webp'],
+    ['Teras KopiKita', '/kedai/teras-jogja.webp'],
     ['Di balik bar', '/kedai/bar.webp'],
     ['Kopi dan kroisan', '/kedai/pastri.webp'],
 ]
@@ -499,7 +499,7 @@ export default function Kedai(store: Store) {
                     <div className="wrap">
                         <button
                             className="portrait"
-                            aria-label="Buka foto suasana kedai"
+                            aria-label="Buka foto teras KopiKita"
                             onClick={() => {
                                 setSlide(0)
                                 gallery.current?.showModal()

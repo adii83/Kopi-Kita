@@ -168,7 +168,7 @@ export default function Staf() {
                         </a>
                     </div>
                 </div>
-                <img alt="" src="/brand/salon.webp" />
+                <img alt="" src="/kedai/teras-jogja.webp" />
             </main>
         )
     const admin = p.user.role === 'admin',

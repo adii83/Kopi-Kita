@@ -12,6 +12,7 @@ import {
     Clock3,
     X,
     Pencil,
+    Printer,
     ArrowRight,
     type LucideIcon,
 } from 'lucide-react'
@@ -522,10 +523,10 @@ export function Settings({ shop, run }: { shop: Shop; run: Run }) {
                 </label>
                 <button className="btn">Simpan pengaturan</button>
             </form>
-            <div className="pair">
+            <div className="qr-tools">
                 <h3>QR meja</h3>
                 <label>
-                    Nomor meja{' '}
+                    Nomor meja
                     <select
                         value={table}
                         onChange={(e) => selectTable(Number(e.target.value))}
@@ -538,13 +539,17 @@ export function Settings({ shop, run }: { shop: Shop; run: Run }) {
                         ))}
                     </select>
                 </label>
-                <button className="link" onClick={() => window.print()}>
+                <button className="soft" onClick={() => window.print()}>
+                    <Printer size={17} aria-hidden="true" />
                     {table ? 'Cetak QR meja ' + table : 'Cetak semua QR'}
                 </button>
             </div>
-            <p>
-                Alamat {location.origin} harus bisa dibuka dari perangkat
-                pelanggan. Alamat lokal komputer hanya untuk pratinjau.
+            <p className="qr-info">
+                {['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+                    ? 'Pratinjau lokal. Untuk mencetak QR yang bisa dipindai pelanggan, buka halaman ini dari alamat kedai yang bisa diakses lewat HP.'
+                    : 'Sebelum mencetak, pastikan pelanggan bisa membuka ' +
+                      location.origin +
+                      ' dari HP.'}
             </p>
             <div className="gridstaff codes">
                 {(table ? [table] : tables).map((n) => {

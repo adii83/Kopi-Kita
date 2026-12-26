@@ -1,3 +1,4 @@
+import koleksi from '../images/koleksi.webp'
 import { Stock } from './Stock'
 import { Star } from 'lucide-react'
 import { useState, useEffect, useRef } from 'react'
@@ -250,10 +251,10 @@ export function ProductPhoto({ p }: { p: Product }) {
     return (
         <div className="picture">
             <img
-                src="/brand/koleksi.webp"
+                src={koleksi}
                 alt=""
-                width="2172"
-                height="724"
+                width="3000"
+                height="1000"
                 loading="lazy"
                 style={{
                     transform:

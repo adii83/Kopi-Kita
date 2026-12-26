@@ -6,7 +6,6 @@
   "5": "environment / app",
   "6": "db / redis",
   "7": "CafeTest / Illuminate\\Support\\Str",
-  "8": "compose.yaml / volumes",
   "13": "app.tsx / @inertiajs/react",
   "15": "compilerOptions / tsconfig.json",
   "18": "composer.json / description",
