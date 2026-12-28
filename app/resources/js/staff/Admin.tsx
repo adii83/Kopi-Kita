@@ -484,6 +484,11 @@ export function Settings({
     const [selectedTable, selectTable] = useState(0)
     const table = selectedTable <= shop.tables ? selectedTable : 0
     const tables = Array.from({ length: shop.tables }, (_, i) => i + 1)
+    const shown = table ? [table] : tables
+    // Satu lembar A4 memuat enam kartu.
+    const sheets = Array.from({ length: Math.ceil(shown.length / 6) }, (_, i) =>
+        shown.slice(i * 6, i * 6 + 6),
+    )
     const publicUrl =
         qrOrigin && URL.canParse(qrOrigin) ? new URL(qrOrigin) : null
     const origin =
@@ -565,22 +570,38 @@ export function Settings({
                     : 'QR meja mengarah ke ' + origin + '.'}
             </p>
             <div className="gridstaff codes">
-                {(table ? [table] : tables).map((n) => {
-                    const url = new URL(`/meja/${n}#menu`, origin).href
-                    return (
-                        <a
-                            className="card"
-                            key={url}
-                            href={url}
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            <QRCodeSVG value={url} marginSize={4} size={160} />
-                            <strong>KopiKita · Meja {n}</strong>
-                            <small>Pindai untuk memesan</small>
-                        </a>
-                    )
-                })}
+                {sheets.map((sheet) => (
+                    <div className="qr-sheet" key={sheet[0]}>
+                        {sheet.map((n) => {
+                            const url = new URL(`/meja/${n}#menu`, origin)
+                            return (
+                                <a
+                                    className="qr-card"
+                                    key={n}
+                                    href={url.href}
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <img
+                                        src="/brand/kopikita.svg"
+                                        width="144"
+                                        alt="KopiKita"
+                                    />
+                                    <QRCodeSVG
+                                        value={url.href}
+                                        level="Q"
+                                        marginSize={4}
+                                        size={190}
+                                        title={'QR meja ' + n}
+                                    />
+                                    <strong>Meja {n}</strong>
+                                    <span>Pindai untuk memesan</span>
+                                    <small>{url.host + url.pathname}</small>
+                                </a>
+                            )
+                        })}
+                    </div>
+                ))}
             </div>
         </>
     )

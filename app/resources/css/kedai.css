@@ -745,15 +745,97 @@ footer .kkmark img {
     translate: none;
     transform: scale(var(--photo-scale, 1));
 }
-.codes a {
+.work .codes {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 0;
+    padding: 1px 0 0 1px;
+}
+.qr-sheet {
+    display: contents;
+}
+.work .codes .qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-width: 0;
+    margin: -1px 0 0 -1px;
+    padding: 24px 16px;
+    border: 1px dashed #9aa39d;
+    background: white;
+    color: var(--coffee);
+    text-align: center;
     break-inside: avoid;
 }
-.work .codes svg {
+.work .codes .qr-card:focus-visible {
+    position: relative;
+    z-index: 1;
+}
+.qr-card img {
+    width: 144px;
+    height: auto;
+}
+.work .codes .qr-card svg {
+    width: 190px;
     max-width: 100%;
     height: auto;
+}
+.qr-card strong {
+    font: 400 40px/1.1 var(--display);
+    text-transform: uppercase;
+}
+.qr-card span {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 500;
+}
+.qr-card small {
+    margin-top: 4px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+@page qr-meja {
+    size: A4;
+    margin: 9mm 10mm;
 }
 @media print {
     body:has(.codes) .work.admin .desk > :not(.codes) {
         display: none !important;
+    }
+    .work .codes {
+        page: qr-meja;
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+    .qr-sheet {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 92mm;
+        padding: 1px 2px 0 1px;
+        break-inside: avoid;
+    }
+    .qr-sheet + .qr-sheet {
+        break-before: page;
+    }
+    .work .codes .qr-card {
+        padding: 4mm;
+        print-color-adjust: exact;
+    }
+    .qr-card img {
+        width: 40mm;
+    }
+    .work .codes .qr-card svg {
+        width: 50mm;
+    }
+    .qr-card strong {
+        font-size: 30pt;
+    }
+    .qr-card span {
+        font-size: 12pt;
+    }
+    .qr-card small {
+        font-size: 10pt;
     }
 }

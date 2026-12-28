@@ -54,3 +54,7 @@ Navigasi putih melayang saat gulir. Pertahankan Anton, Outfit, warna V4, monogra
 ## 27 Desember 2026 · Teras KopiKita
 
 Teras rumah limasan dengan halaman rindang menjadi visual utama galeri dan login staf. Panel antrean dan detail sejajar saat berdampingan. Label Nomor meja berdampingan dengan pemilih, tinggi kontrol dan tombol cetak 46 px.
+
+## 28 Desember 2026 · Kartu QR meja
+
+Kartu QR di menu Kedai memakai logo kopikita.svg, QR hitam di atas putih, nomor meja Anton, ajakan memindai dan alamat meja. Garis putus-putus menjadi garis potong. Satu lembar A4 memuat enam kartu, dua kolom dan tiga baris, dengan QR selebar 50 mm. Aturan layar dan cetak ada di resources/css/kedai.css.
