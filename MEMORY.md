@@ -105,3 +105,9 @@ TypeScript dan build Vite lulus. PHPUnit lulus 9 tes dengan 80 asersi memakai SQ
 Generator memakai KEDAI_QR_ORIGIN bila diisi dengan URL HTTPS yang valid. QR dari portal lokal atau internal bisa mengarah ke domain pelanggan. Tautan tiap meja tetap memakai /meja/{nomor}#menu. Pengaturan lokal menunjuk ke https://kopikita.online.
 
 TypeScript, build Vite, 9 tes PHPUnit di SQLite dalam memori dan qa/browser.py di Chromium dengan SQLite sementara lulus. QR meja 3 dan 7 dibaca dari pratinjau cetak portal lokal dan menghasilkan URL publik yang tepat. Chromium ukuran HP membuka URL tersebut dan menampilkan meja yang benar sampai formulir pembayaran. Build server publik berbeda dari build lokal. Setelah pembaruan pada instalasi admin yang dipakai, cetak ulang QR dengan alamat lama dan uji pemindaian di HP fisik.
+
+## 28 Desember 2026 · Desain kartu QR meja
+
+Kartu QR di menu Kedai mengikuti desain cetak dengan logo, nomor meja dan alamat. Cetak semua QR menghasilkan enam kartu per lembar A4. Tingkat koreksi QR naik ke Q. Alamat tujuan tetap /meja/{nomor}#menu.
+
+TypeScript dan build Vite lulus. Dengan SQLite sementara, 12 QR pada hasil PDF Chromium terbaca, berbeda satu sama lain dan mengarah ke meja yang tepat. Tampilan 1366 px dan 390 px tidak melebar. Cetak dari Firefox dan pemindaian kertas belum diuji. Graphify belum diperbarui karena CLI tidak tersedia.
