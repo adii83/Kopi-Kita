@@ -4,6 +4,7 @@ from subprocess import run, check_output
 from time import sleep
 from uuid import uuid4
 from urllib.request import urlopen
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ cd /tmp/test
 mkdir -p storage/logs storage/framework/cache/data storage/framework/views storage/framework/sessions
 touch .env /tmp/test.sqlite
 export APP_ENV=local APP_URL=http://127.0.0.1:18089 DB_CONNECTION=sqlite DB_DATABASE=/tmp/test.sqlite SESSION_DRIVER=file CACHE_STORE=file
+export KEDAI_QR_ORIGIN=https://kopikita.example
 export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
 php artisan migrate --force
 php artisan kedai:akun
@@ -99,7 +101,13 @@ def test(pw, credentials):
         popup.value.close()
         click(admin, 'Kedai')
         admin.get_by_label('Nomor meja').select_option('3')
-        assert admin.locator('.codes a').get_attribute('href') == url+'/meja/3#menu'
+        qr_url = admin.locator('.codes a').get_attribute('href')
+        assert qr_url == 'https://kopikita.example/meja/3#menu'
+        qr = urlsplit(qr_url)
+        phone = new(390)
+        phone.goto(f'{url}{qr.path}#{qr.fragment}')
+        phone.locator('.table-flag').get_by_text('Meja 3', exact=True).wait_for()
+        phone.close()
         click(admin, 'Laporan')
         with admin.expect_download() as download:
             admin.get_by_text('Unduh CSV').click()

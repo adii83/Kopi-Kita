@@ -414,7 +414,7 @@ export default function Staf() {
                     />
                 )}
                 {admin && selected === 'Kedai' && (
-                    <Settings shop={p.shop} run={run} />
+                    <Settings shop={p.shop} run={run} qrOrigin={p.qrOrigin} />
                 )}
                 {admin && selected === 'Laporan' && <Report p={p} />}
                 {admin && selected === 'Aktivitas' && (

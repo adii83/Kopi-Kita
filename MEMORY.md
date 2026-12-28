@@ -4,6 +4,7 @@
 
 - Versi aktif V4. Katalog dan galeri Teras Jogja diperbarui, lihat docs/FOTO.md. Baca README.md untuk menjalankan hasil clone, KOPIKITA.md untuk arsitektur dan docs/SERAH-TERIMA.md untuk tahap verifikasi. Catatan lama di bawah adalah riwayat. Saat melanjutkan, perbarui ringkasan ini dan tambahkan catatan bertanggal.
 - Web siap untuk integrasi tim. Login staf kini terpisah per tab. TypeScript, build Vite, 9 tes PHPUnit dengan SQLite dalam memori, dan Playwright Chromium dengan SQLite sementara lulus. Pemisahan tiga akun staf juga terverifikasi di Docker lokal dengan PostgreSQL dan Redis. HTTPS dan QR melalui HP perlu diverifikasi di lab. Jangan asumsikan akun atau container mesin lama ikut berpindah.
+- Halaman meja 3 dan 7 aktif di https://kopikita.online. Generator QR bisa memakai KEDAI_QR_ORIGIN dari app/.env tanpa mengikuti alamat portal admin. Perubahan sudah berjalan di Docker lokal. Salin pembaruan dan setelan ke instalasi yang dipakai untuk mencetak jika berbeda.
 - Penyiapan Git menambahkan petunjuk lintas asisten, peta modul, salinan slide tanpa panel peserta, serta aturan Git yang menyertakan Graphify. File lokal .env dan akun tidak boleh dikirim. Folder .git di akar tidak dapat dibuat dari sesi terbatas. Distribusi awal melalui Git bundle di dist, tanpa push dari asisten.
 - Prioritas berikutnya adalah menjalankan stack dari clone bersih, mencatat hasil tes nyata, lalu mengintegrasikan layanan teman. Jangan memperluas fitur sebelum tahap ini selesai.
 
@@ -98,3 +99,9 @@ Ketiga akun demo aktif dan sandi di berkas lokal cocok dengan hash PostgreSQL lo
 Cookie Laravel sebelumnya membuat /staf di tab baru langsung membuka panel akun yang sama. Login sekarang mengeluarkan pengenal per tab yang tersimpan di sessionStorage. Guard mencocokkannya dengan sesi Laravel dan akun aktif. Keluar menghapus login tab tersebut di cache server. Refresh mempertahankan login, dan navigasi baru ke /staf menampilkan formulir. Pengguna yang masih memakai sesi sebelum pembaruan perlu login kembali.
 
 TypeScript dan build Vite lulus. PHPUnit lulus 9 tes dengan 80 asersi memakai SQLite dalam memori. qa/browser.py lulus di Chromium dengan SQLite sementara. Alurnya mencakup tiga peran dalam satu profil browser, refresh, tab baru, penolakan login tanpa sesi browser yang sesuai, logout, pesanan pelanggan, QR dan laporan. Di Docker lokal, ketiga peran terverifikasi bersama dengan PostgreSQL dan Redis. Lanjutkan verifikasi HTTPS dan QR fisik di lab.
+
+## 28 Desember 2026 · QR meja di domain publik
+
+Generator memakai KEDAI_QR_ORIGIN bila diisi dengan URL HTTPS yang valid. QR dari portal lokal atau internal bisa mengarah ke domain pelanggan. Tautan tiap meja tetap memakai /meja/{nomor}#menu. Pengaturan lokal menunjuk ke https://kopikita.online.
+
+TypeScript, build Vite, 9 tes PHPUnit di SQLite dalam memori dan qa/browser.py di Chromium dengan SQLite sementara lulus. QR meja 3 dan 7 dibaca dari pratinjau cetak portal lokal dan menghasilkan URL publik yang tepat. Chromium ukuran HP membuka URL tersebut dan menampilkan meja yang benar sampai formulir pembayaran. Build server publik berbeda dari build lokal. Setelah pembaruan pada instalasi admin yang dipakai, cetak ulang QR dengan alamat lama dan uji pemindaian di HP fisik.

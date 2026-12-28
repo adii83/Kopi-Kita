@@ -69,6 +69,7 @@ class StaffController extends Controller
             $result += CafeController::catalog();
         }
         if ($u->role === 'admin') {
+            $result['qrOrigin'] = config('kedai.qr_origin');
             $result['staff'] = DB::table('users')->select('id', 'name', 'email', 'role', 'active')->whereNotNull('role')->orderBy('id')->get();
             $result['logs'] = DB::table('activities')->join('users', 'users.id', '=', 'activities.user_id')->select('name', 'event', 'at')->orderByDesc('activities.id')->limit(80)->get();
             $end = Carbon::parse($date);

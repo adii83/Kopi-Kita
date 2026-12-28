@@ -472,10 +472,25 @@ function Account({ user, run }: { user?: Person; run: Run }) {
     )
 }
 
-export function Settings({ shop, run }: { shop: Shop; run: Run }) {
+export function Settings({
+    shop,
+    run,
+    qrOrigin,
+}: {
+    shop: Shop
+    run: Run
+    qrOrigin?: string | null
+}) {
     const [selectedTable, selectTable] = useState(0)
     const table = selectedTable <= shop.tables ? selectedTable : 0
     const tables = Array.from({ length: shop.tables }, (_, i) => i + 1)
+    const publicUrl =
+        qrOrigin && URL.canParse(qrOrigin) ? new URL(qrOrigin) : null
+    const origin =
+        publicUrl?.protocol === 'https:' ? publicUrl.origin : location.origin
+    const localQr = ['localhost', '127.0.0.1', '[::1]'].includes(
+        new URL(origin).hostname,
+    )
     return (
         <>
             <form
@@ -545,15 +560,13 @@ export function Settings({ shop, run }: { shop: Shop; run: Run }) {
                 </button>
             </div>
             <p className="qr-info">
-                {['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-                    ? 'Pratinjau lokal. Untuk mencetak QR yang bisa dipindai pelanggan, buka halaman ini dari alamat kedai yang bisa diakses lewat HP.'
-                    : 'Sebelum mencetak, pastikan pelanggan bisa membuka ' +
-                      location.origin +
-                      ' dari HP.'}
+                {localQr
+                    ? 'Pratinjau lokal. Setel KEDAI_QR_ORIGIN ke alamat HTTPS kedai yang bisa dibuka dari HP.'
+                    : 'QR meja mengarah ke ' + origin + '.'}
             </p>
             <div className="gridstaff codes">
                 {(table ? [table] : tables).map((n) => {
-                    const url = location.origin + '/meja/' + n + '#menu'
+                    const url = new URL(`/meja/${n}#menu`, origin).href
                     return (
                         <a
                             className="card"

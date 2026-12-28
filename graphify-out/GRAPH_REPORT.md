@@ -1,10 +1,10 @@
 # Graph Report - TUGAS BESAR  (2026-12-28)
 
 ## Corpus Check
-- Corpus is ~45,609 words - fits in a single context window. You may not need a graph.
+- Corpus is ~45,875 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 639 nodes · 985 edges · 52 communities (33 shown, 19 thin omitted)
+- 644 nodes · 992 edges · 52 communities (33 shown, 19 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
@@ -15,13 +15,12 @@
 - ExampleTest / Unit/ExampleTest.php
 - User / User.php
 - CafeTest / Illuminate\Support\Str
-- browser.py
 - CLAUDE.md
 - app.tsx / @inertiajs/react
-- Order QR meja tanpa akun
 - Illuminate\Database\Schema\Blueprint / 2026_12_24_000001_create_cafe.php
 - Identitas.tsx
 - devDependencies
+- browser.py
 - package.json
 - compilerOptions / tsconfig.json
 - composer.json / description
@@ -47,6 +46,7 @@
 - Web monolit modular Laravel dengan pemuatan per halaman
 - Demo meja 3 dan bukti jaringan yang masih diperlukan
 - Tugas besar jaringan organisasi mini
+- Order QR meja tanpa akun
 - PostgreSQL dan Redis
 - Paket web dan integrasi HTTPS, akses staf melalui jaringan internal atau VPN
 - Identitas KopiKita dan aturan ukuran logo
@@ -55,8 +55,8 @@
 1. `Staf()` - 17 edges
 2. `environment` - 16 edges
 3. `rupiah()` - 15 edges
-4. `StaffController` - 13 edges
-5. `Cart()` - 13 edges
+4. `Cart()` - 13 edges
+5. `StaffController` - 13 edges
 6. `CafeTest` - 12 edges
 7. `useBasket()` - 12 edges
 8. `place()` - 11 edges
@@ -64,16 +64,16 @@
 10. `Overview()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Tiga peran dalam satu profil lolos uji Chromium, dan 9 tes PHPUnit lulus di SQLite` --references--> `test()`  [EXTRACTED]
-  MEMORY.md → qa/browser.py
 - `Studi kasus per kelompok, termasuk kafe` --diterapkan pada--> `KopiKita V4 satu cabang`  [EXTRACTED]
   docs/slides/slide-2.png → KOPIKITA.md
 - `Identitas KopiKita dan aturan ukuran logo` --desain--> `Navigasi, panel pembayaran, tiga tahap produksi`  [EXTRACTED]
   DESIGN.md → app/resources/css/dashboard.css
-- `Verifikasi lokal 28 Desember 2026 untuk tiga peran staf aktif di PostgreSQL` --references--> `StaffController`  [EXTRACTED]
-  MEMORY.md → app/app/Http/Controllers/StaffController.php
-- `Portal buatan mahasiswa dengan beranda, menu layanan dan fitur studi kasus` --diterapkan pada--> `KopiKita V4 satu cabang`  [EXTRACTED]
-  docs/slides/slide-8.png → KOPIKITA.md
+- `Tiga peran dalam satu profil lolos uji Chromium, dan 9 tes PHPUnit lulus di SQLite` --references--> `test()`  [EXTRACTED]
+  MEMORY.md → qa/browser.py
+- `Hotspot tamu dengan voucher` --pemesanan--> `Order QR meja tanpa akun`  [EXTRACTED]
+  docs/slides/slide-3.png → KOPIKITA.md
+- `Parallax, zoom dan reduced motion` --terkait--> `Batas gerakan gelas dan foto produk V4`  [EXTRACTED]
+  app/resources/css/motion.css → DESIGN.md
 
 ## Import Cycles
 - None detected.
@@ -82,11 +82,11 @@
 
 ### Community 0 - "Cafe.tsx / Staf.tsx"
 Cohesion: 0.05
-Nodes (75): Store, Panel, ReviewProps, Basket, Line, Order, Product, Reviews (+67 more)
+Nodes (75): Store, ReviewProps, Basket, Line, Order, Product, Reviews, Screen (+67 more)
 
 ### Community 1 - "Illuminate\Http\Request / StaffController.php"
 Cohesion: 0.06
-Nodes (14): CafeController, Controller, StaffController, StaffSession, {closure#1}(), {closure#2}(), {closure#5}(), {closure#6}() (+6 more)
+Nodes (14): CafeController, Controller, StaffSession, {closure#1}(), {closure#1}(), {closure#2}(), {closure#3}(), StaffController (+6 more)
 
 ### Community 4 - "User / User.php"
 Cohesion: 0.07
@@ -96,10 +96,6 @@ Nodes (3): User, UserFactory, DatabaseSeeder
 Cohesion: 0.17
 Nodes (3): CafeTest, ExampleTest, TestCase
 
-### Community 11 - "browser.py"
-Cohesion: 0.07
-Nodes (20): click(), main(), test(), new(), staff(), KopiKita · aplikasi, Aplikasi KopiKita, Aset visual KopiKita (+12 more)
-
 ### Community 12 - "CLAUDE.md"
 Cohesion: 0.07
 Nodes (25): APIs & Eloquent Resources, Application Structure & Architecture, Artisan, Conventions, Database, Deployment, Do Things the Laravel Way, Documentation Files (+17 more)
@@ -108,10 +104,6 @@ Nodes (25): APIs & Eloquent Resources, Application Structure & Architecture, Art
 Cohesion: 0.17
 Nodes (5): @inertiajs/react@^3.12.0, react-dom@^19.3.1, pages, @inertiajs/react, react-dom
 
-### Community 27 - "Order QR meja tanpa akun"
-Cohesion: 0.16
-Nodes (18): endLogin(), restoreLogin(), Harga dan diskon dihitung server, pesanan per sesi, Dashboard admin, kasir dan barista responsif, Uji alur meja sampai laporan, Panduan merek /identitas, Beranda, galeri foto dan checkout berbasis sesi, Antrean barista polling (+10 more)
-
 ### Community 3 - "Illuminate\Database\Schema\Blueprint / 2026_12_24_000001_create_cafe.php"
 Cohesion: 0.09
 Nodes (20): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}() (+12 more)
@@ -119,6 +111,10 @@ Nodes (20): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure
 ### Community 10 - "devDependencies"
 Cohesion: 0.18
 Nodes (13): devDependencies, concurrently@^10.0.3, laravel-vite-plugin@^3.1, @tailwindcss/vite@^4.0.0, @types/node@^26.6.12, vite@^8.0.0, @vitejs/plugin-react@^6.4.0, concurrently (+5 more)
+
+### Community 11 - "browser.py"
+Cohesion: 0.07
+Nodes (20): KopiKita · aplikasi, Aplikasi KopiKita, Aset visual KopiKita, Batas verifikasi, Instalasi baru di lab, Integrasi dengan tim jaringan, KopiKita · paket web 26 Desember 2026, Graphify (+12 more)
 
 ### Community 14 - "package.json"
 Cohesion: 0.20
@@ -186,23 +182,27 @@ Nodes (20): Copilot membaca memori, arsitektur, Graphify dan panduan uji, Simpan
 
 ### Community 17 - "MikroTik R2 untuk DHCP, hotspot dan QoS"
 Cohesion: 0.29
-Nodes (7): kopikita.lan dan subdomain layanan, DNS lokal untuk semua segmen, LAN staf, MikroTik R1 untuk NAT, firewall dan WireGuard, MikroTik R2 untuk DHCP, hotspot dan QoS, FreeRADIUS dan pengelolaan akun di daloRADIUS, Hotspot tamu dengan voucher
+Nodes (7): DNS lokal untuk semua segmen, LAN staf, MikroTik R1 untuk NAT, firewall dan WireGuard, MikroTik R2 untuk DHCP, hotspot dan QoS, FreeRADIUS dan pengelolaan akun di daloRADIUS, Hotspot tamu dengan voucher, kopikita.lan dan subdomain layanan
 
 ### Community 21 - "Web monolit modular Laravel dengan pemuatan per halaman"
 Cohesion: 0.20
-Nodes (12): Parallax, zoom dan reduced motion, Pencarian dan detail menu pelanggan, Foto kopi susu berlatar kertas, Monogram klasik, judul Anton, nama Outfit, Batas gerakan gelas dan foto produk V4, Interaksi pelanggan V4 dan integrasi VM berikutnya, Verifikasi sentuh, mouse dan minim gerakan, Portal staf, 4 layanan admin dan 2 layanan staf (+4 more)
+Nodes (12): Parallax, zoom dan reduced motion, Pencarian dan detail menu pelanggan, Foto kopi susu berlatar kertas, Monogram klasik, judul Anton, nama Outfit, Batas gerakan gelas dan foto produk V4, Verifikasi sentuh, mouse dan minim gerakan, Portal staf, 4 layanan admin dan 2 layanan staf, Tautan portal HTTPS melalui KEDAI_*_URL (+4 more)
 
 ### Community 22 - "Demo meja 3 dan bukti jaringan yang masih diperlukan"
 Cohesion: 0.25
-Nodes (8): Admin bisnis dan portal layanan, Demo meja 3 dan bukti jaringan yang masih diperlukan, Demo pelanggan dan tiga peran staf di tab berbeda pada satu profil browser, Agregasi tujuh hari transaksi lunas, DMZ terpisah untuk svc-app dan svc-infra, Traefik sebagai gerbang web, Portal buatan mahasiswa dengan beranda, menu layanan dan fitur studi kasus, Nextcloud, daloRADIUS dan Uptime Kuma
+Nodes (8): Demo meja 3 dan bukti jaringan yang masih diperlukan, Demo pelanggan dan tiga peran staf di tab berbeda pada satu profil browser, Agregasi tujuh hari transaksi lunas, DMZ terpisah untuk svc-app dan svc-infra, Traefik sebagai gerbang web, Portal buatan mahasiswa dengan beranda, menu layanan dan fitur studi kasus, Nextcloud, daloRADIUS dan Uptime Kuma, Admin bisnis dan portal layanan
 
 ### Community 24 - "Tugas besar jaringan organisasi mini"
 Cohesion: 0.20
 Nodes (10): Bonus WAF dan Suricata, Tamu hanya mengakses DNS dan web di DMZ, akses ke staf ditolak, Studi kasus per kelompok, termasuk kafe, Wajib filter MikroTik, UFW atau nftables, fail2ban dan penguatan server, Matriks akses yang diuji per aturan, Enam modul MikroTik dan pemantauan jaringan, Zabbix melalui SNMP dan log terpusat rsyslog, Uji kecepatan iperf3 sebelum dan sesudah QoS (+2 more)
 
+### Community 27 - "Order QR meja tanpa akun"
+Cohesion: 0.13
+Nodes (21): Harga dan diskon dihitung server, pesanan per sesi, Dashboard admin, kasir dan barista responsif, Uji alur meja sampai laporan, Panduan merek /identitas, Beranda, galeri foto dan checkout berbasis sesi, Uji meja tiga dan tujuh tes Laravel, Playwright beranda 13 lebar, Tiga peran, enam lebar layar (+13 more)
+
 ### Community 49 - "PostgreSQL dan Redis"
 Cohesion: 0.40
-Nodes (5): PostgreSQL dan Redis, PostgreSQL 18 dan Redis 8 internal, Laravel 13 dan PHP 8.5, MariaDB, PostgreSQL dan Redis di jaringan internal Docker, Ubuntu Server 26.04 LTS dan Docker
+Nodes (5): PostgreSQL 18 dan Redis 8 internal, MariaDB, PostgreSQL dan Redis di jaringan internal Docker, Ubuntu Server 26.04 LTS dan Docker, PostgreSQL dan Redis, Laravel 13 dan PHP 8.5
 
 ### Community 51 - "Paket web dan integrasi HTTPS, akses staf melalui jaringan internal atau VPN"
 Cohesion: 0.40
@@ -210,27 +210,27 @@ Nodes (6): Navigasi melayang dan 12 foto produk persegi dalam cahaya sore Teras 
 
 ### Community 9 - "Identitas KopiKita dan aturan ukuran logo"
 Cohesion: 0.12
-Nodes (16): Monogram dua K dalam bingkai Art Deco, Identitas KopiKita dan aturan ukuran logo, Anton, Outfit, pinus, tinta dan jeruk, Paket monogram, nama, logo lengkap, ikon dan ornamen SVG dan PNG, Satu meja, banyak cerita., KopiKita bunga, KopiKita huruf, KopiKita huruf-emas (+8 more)
+Nodes (16): Identitas KopiKita dan aturan ukuran logo, Anton, Outfit, pinus, tinta dan jeruk, Paket monogram, nama, logo lengkap, ikon dan ornamen SVG dan PNG, Satu meja, banyak cerita., KopiKita bunga, KopiKita huruf, KopiKita huruf-emas, KopiKita huruf-krem (+8 more)
 
 ## Knowledge Gaps
-- **38 isolated node(s):** `Teras limasan rindang, panel kasir sejajar, pemilih meja dan tombol cetak 46 px`, `Teras Jogja untuk galeri dan login staf, visual AI Studio Image 2720 × 1530 di app/public/kedai/teras-jogja.webp`, `Tiga foto utama melalui Vite untuk pelanggan dan staf. Playwright Chromium 390 dan 1440 px lulus untuk 12 kartu, detail dan galeri.`, `TypeScript, Vite dan Chromium lulus untuk login, galeri dan QR 320–1440 px. Safari dan cetak fisik belum diuji.`, `Verifikasi lokal 28 Desember 2026 untuk tiga peran staf aktif di PostgreSQL` (+33 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 268 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **39 isolated node(s):** `Teras limasan rindang, panel kasir sejajar, pemilih meja dan tombol cetak 46 px`, `Teras Jogja untuk galeri dan login staf, visual AI Studio Image 2720 × 1530 di app/public/kedai/teras-jogja.webp`, `Modern Web Guidance, UI UX Pro Max, React dan Playwright`, `Galeri konsep AI menampilkan teras limasan, bar, serta kopi dan kroisan`, `Foto Studio Image Teras Jogja dan koleksi.webp 3000 × 1000 px dengan URL berversi Vite` (+34 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 271 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `KopiKita V4 satu cabang` connect `KopiKita V4 satu cabang` to `Illuminate\Http\Request / StaffController.php`, `compose.yaml`, `Identitas KopiKita dan aturan ukuran logo`, `browser.py`, `MikroTik R2 untuk DHCP, hotspot dan QoS`, `Web monolit modular Laravel dengan pemuatan per halaman`, `Demo meja 3 dan bukti jaringan yang masih diperlukan`, `Tugas besar jaringan organisasi mini`, `Order QR meja tanpa akun`, `PostgreSQL dan Redis`, `Paket web dan integrasi HTTPS, akses staf melalui jaringan internal atau VPN`?**
-  _High betweenness centrality (0.244) - this node is a cross-community bridge._
-- **What connects `Teras limasan rindang, panel kasir sejajar, pemilih meja dan tombol cetak 46 px`, `Teras Jogja untuk galeri dan login staf, visual AI Studio Image 2720 × 1530 di app/public/kedai/teras-jogja.webp`, `Tiga foto utama melalui Vite untuk pelanggan dan staf. Playwright Chromium 390 dan 1440 px lulus untuk 12 kartu, detail dan galeri.` to the rest of the system?**
-  _38 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.539) - this node is a cross-community bridge._
+- **What connects `Teras limasan rindang, panel kasir sejajar, pemilih meja dan tombol cetak 46 px`, `Teras Jogja untuk galeri dan login staf, visual AI Studio Image 2720 × 1530 di app/public/kedai/teras-jogja.webp`, `Modern Web Guidance, UI UX Pro Max, React dan Playwright` to the rest of the system?**
+  _39 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Cafe.tsx / Staf.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.05191919191919192 - nodes in this community are weakly interconnected._
-- **Why does `StaffSession` connect `Illuminate\Http\Request / StaffController.php` to `AppServiceProvider / AppServiceProvider.php`?**
-  _High betweenness centrality (0.186) - this node is a cross-community bridge._
-- **Should `Illuminate\Http\Request / StaffController.php` be split into smaller, more focused modules?**
-  _Cohesion score 0.06464646464646465 - nodes in this community are weakly interconnected._
 - **Why does `Login staf per tab menggunakan sessionStorage, sesi Laravel dan cache server` connect `Illuminate\Http\Request / StaffController.php` to `KopiKita V4 satu cabang`, `Demo meja 3 dan bukti jaringan yang masih diperlukan`?**
-  _High betweenness centrality (0.184) - this node is a cross-community bridge._
+  _High betweenness centrality (0.334) - this node is a cross-community bridge._
+- **Should `Illuminate\Http\Request / StaffController.php` be split into smaller, more focused modules?**
+  _Cohesion score 0.06397306397306397 - nodes in this community are weakly interconnected._
+- **Why does `StaffSession` connect `Illuminate\Http\Request / StaffController.php` to `AppServiceProvider / AppServiceProvider.php`?**
+  _High betweenness centrality (0.330) - this node is a cross-community bridge._
 - **Should `User / User.php` be split into smaller, more focused modules?**
   _Cohesion score 0.07058823529411765 - nodes in this community are weakly interconnected._

@@ -14,6 +14,7 @@ export type Person = {
 export type Panel = {
     week: { day: string; amount: number }[]
     services: Record<string, string>
+    qrOrigin?: string | null
     user: Person
     orders: Order[]
     shift: { id: number; opened: string } | null
