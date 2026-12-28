@@ -19,7 +19,7 @@ class CafeTest extends TestCase
 
     private function staff(string $role): void
     {
-        $this->actingAs(User::factory()->create(['role' => $role, 'active' => true]));
+        $this->actingAs(User::factory()->create(['role' => $role, 'active' => true]), 'staff');
     }
 
     public function test_price_stock_seat_and_discount(): void

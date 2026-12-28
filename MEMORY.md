@@ -1,9 +1,9 @@
 # KopiKita | Titik lanjut
 
-## Mulai di sini · 27 Desember 2026
+## Mulai di sini · 28 Desember 2026
 
 - Versi aktif V4. Katalog dan galeri Teras Jogja diperbarui, lihat docs/FOTO.md. Baca README.md untuk menjalankan hasil clone, KOPIKITA.md untuk arsitektur dan docs/SERAH-TERIMA.md untuk tahap verifikasi. Catatan lama di bawah adalah riwayat. Saat melanjutkan, perbarui ringkasan ini dan tambahkan catatan bertanggal.
-- Web siap untuk integrasi tim. TypeScript, Vite dan Playwright Chromium dengan API simulasi pernah lulus. Docker lokal aktif, login staf terverifikasi. Hasil terakhir PHPUnit 6 lulus dan 3 gagal. Jangan ulangi tes RefreshDatabase sebelum memastikan koneksi pengujian terisolasi dari PostgreSQL kedai. HTTPS dan QR melalui HP perlu diverifikasi di lab. Jangan asumsikan akun atau container mesin lama ikut berpindah.
+- Web siap untuk integrasi tim. Login staf kini terpisah per tab. TypeScript, build Vite, 9 tes PHPUnit dengan SQLite dalam memori, dan Playwright Chromium dengan SQLite sementara lulus. Pemisahan tiga akun staf juga terverifikasi di Docker lokal dengan PostgreSQL dan Redis. HTTPS dan QR melalui HP perlu diverifikasi di lab. Jangan asumsikan akun atau container mesin lama ikut berpindah.
 - Penyiapan Git menambahkan petunjuk lintas asisten, peta modul, salinan slide tanpa panel peserta, serta aturan Git yang menyertakan Graphify. File lokal .env dan akun tidak boleh dikirim. Folder .git di akar tidak dapat dibuat dari sesi terbatas. Distribusi awal melalui Git bundle di dist, tanpa push dari asisten.
 - Prioritas berikutnya adalah menjalankan stack dari clone bersih, mencatat hasil tes nyata, lalu mengintegrasikan layanan teman. Jangan memperluas fitur sebelum tahap ini selesai.
 
@@ -89,3 +89,12 @@ Dua belas foto menu 1000 × 1000 px serta galeri bar dan pastri 2720 × 1530 px 
 ## 27 Desember 2026 · Tiga foto utama
 
 Kopi Susu Aren, Matcha Susu dan Kroisan Mentega dibuat ulang dengan Studio Image. Pelanggan dan staf memakai app/resources/images/koleksi.webp melalui URL berversi Vite. TypeScript dan build lulus. Playwright Chromium 390 dan 1440 px lulus untuk 12 kartu, detail dan galeri. Thumbnail staf belum diuji langsung. Bangun ulang Vite saat deploy.
+
+## 28 Desember 2026 - Akses staf lokal
+Ketiga akun demo aktif dan sandi di berkas lokal cocok dengan hash PostgreSQL lokal. Tidak ada perubahan akun. Sesi browser belum diuji ulang. Gunakan /staf untuk masuk sesuai peran.
+
+## 28 Desember 2026 · Pemisahan login staf antar-tab
+
+Cookie Laravel sebelumnya membuat /staf di tab baru langsung membuka panel akun yang sama. Login sekarang mengeluarkan pengenal per tab yang tersimpan di sessionStorage. Guard mencocokkannya dengan sesi Laravel dan akun aktif. Keluar menghapus login tab tersebut di cache server. Refresh mempertahankan login, dan navigasi baru ke /staf menampilkan formulir. Pengguna yang masih memakai sesi sebelum pembaruan perlu login kembali.
+
+TypeScript dan build Vite lulus. PHPUnit lulus 9 tes dengan 80 asersi memakai SQLite dalam memori. qa/browser.py lulus di Chromium dengan SQLite sementara. Alurnya mencakup tiga peran dalam satu profil browser, refresh, tab baru, penolakan login tanpa sesi browser yang sesuai, logout, pesanan pelanggan, QR dan laporan. Di Docker lokal, ketiga peran terverifikasi bersama dengan PostgreSQL dan Redis. Lanjutkan verifikasi HTTPS dan QR fisik di lab.

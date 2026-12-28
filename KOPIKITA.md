@@ -19,7 +19,7 @@ Ponsel / PC
                           └── Redis · sesi dan cache
 ```
 
-- Satu proyek Compose lokal dengan empat kontainer. Satu origin aplikasi untuk /, /meja/{nomor}, /staf, /identitas dan endpoint JSON. Login sesi Laravel, peran dan pemeriksaan hak akses di server. React dan Inertia memuat modul halaman sesuai rute. Font dan gambar dilayani lokal.
+- Satu proyek Compose lokal dengan empat kontainer. Satu origin aplikasi untuk /, /meja/{nomor}, /staf, /identitas dan endpoint JSON. Sesi pelanggan memakai cookie Laravel. Login staf berlaku per tab. Browser menyimpan pengenal login di sessionStorage, lalu guard staf memeriksa pengenal dan sesi Laravel di server. React dan Inertia memuat modul halaman sesuai rute. Font dan gambar dilayani lokal.
 - app/resources/js/Pages berisi titik masuk. Cafe.tsx mengelola keranjang, pelacakan dan komponen transaksi bersama. staff/Admin.tsx mengelola tampilan bisnis, staff/Orders.tsx untuk kasir dan barista, staff/shared.tsx untuk komponen serta tipe bersama. Services.tsx merender portal staf. CafeController memvalidasi pesanan dan menghitung ulang harga. StaffController menangani autentikasi, panel dan perubahan status.
 - Ambil status setiap 4,5 detik saat layar terkait dibuka. Gunakan PHP dan basis data yang ada. Reverb, Echo, worker tambahan, PWA, stok bahan, banyak cabang dan pembayaran sungguhan ditunda. QRIS hanya simulasi.
 - Domain lab masih usulan. Di VM gunakan gateway HTTPS tepercaya. Buka admin dari alamat lab saat mencetak QR agar ponsel mendapat URL yang benar. Setel KEDAI_CLOUD_URL, KEDAI_STATUS_URL, KEDAI_WIFI_URL dan KEDAI_MONITOR_URL di app/.env ke URL HTTPS yang benar setelah layanan siap. Tautan kosong ditandai belum dikonfigurasi. Admin melihat keempat layanan. Staf lain mendapat Nextcloud dan status layanan. Masing-masing layanan memerlukan kontrol akses sendiri.
@@ -37,7 +37,7 @@ Galeri dan katalog berjalan tanpa CDN foto. Sampel roti pisang awal yang belum d
 | --- | --- | --- |
 | Beranda, menu dan QR | app/resources/js/Pages/Kedai.tsx, app/resources/js/Cafe.tsx | GET /meja/{nomor}, POST /pesanan, GET /pesanan. CafeController memeriksa batas meja, varian dan total di server. |
 | Status dan ulasan | app/app/Http/Controllers/CafeController.php | pending → paid → making → ready → done. Pembatalan hanya dari pending. POST /pesanan/{id}/ulasan memerlukan sesi pemilik dan status done. |
-| Staf dan transaksi | app/resources/js/Pages/Staf.tsx, app/resources/js/staff/Orders.tsx | /panel, /shift dan /proses/{id} memakai sesi staf. StaffController mengecek akun aktif dan peran. |
+| Staf dan transaksi | app/resources/js/Pages/Staf.tsx, app/resources/js/staff/Orders.tsx, app/app/StaffSession.php | /panel, /shift dan /proses/{id} memakai login tab yang dicatat di cache server. Guard memeriksa akun aktif dan StaffController memeriksa hak akses sesuai peran. |
 | Administrasi dan portal | app/resources/js/staff/Admin.tsx, app/resources/js/Services.tsx | /kelola/{section} untuk admin. URL HTTPS layanan di app/config/kedai.php. Layanan eksternal menangani autentikasinya sendiri. |
 | Infrastruktur | compose.yaml, docker/default.conf, docker/Dockerfile | web → app → db dan redis. Empat layanan lokal. Traefik dan DNS milik tim jaringan. |
 

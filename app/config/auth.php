@@ -38,6 +38,10 @@ return [
     */
 
     'guards' => [
+        'staff' => [
+            'driver' => 'staff-tab',
+            'provider' => 'users',
+        ],
         'web' => [
             'driver' => 'session',
             'provider' => 'users',

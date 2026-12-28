@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\StaffSession;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -27,21 +28,16 @@ class StaffController extends Controller
     public function login(Request $r)
     {
         $v = $r->validate(['email' => 'required|email', 'password' => 'required|string|max:150']);
-        abort_unless(Auth::attempt($v + ['active' => true]), 422, 'Periksa kembali email dan kata sandi.');
-        if (! in_array(Auth::user()->role, ['admin', 'kasir', 'barista'], true)) {
-            Auth::logout();
-            abort(422, 'Periksa kembali email dan kata sandi.');
-        }
-        $r->session()->regenerate();
+        $guard = Auth::guard('web');
+        abort_unless($guard->once($v + ['active' => true, 'role' => ['admin', 'kasir', 'barista']]), 422, 'Periksa kembali email dan kata sandi.');
 
-        return ['ok' => true];
+        return response()->json(['ok' => true, 'tab' => StaffSession::start($r, $guard->user())])
+            ->header('Cache-Control', 'private, no-store');
     }
 
     public function logout(Request $r)
     {
-        Auth::logout();
-        $r->session()->invalidate();
-        $r->session()->regenerateToken();
+        StaffSession::end($r);
 
         return ['ok' => true];
     }

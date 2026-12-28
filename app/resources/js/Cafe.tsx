@@ -68,12 +68,14 @@ export const place = (s: number) => (s ? 'Meja ' + s : 'Bawa pulang')
 export async function api<T = unknown>(
     path: string,
     data?: unknown,
+    staffTab?: string,
 ): Promise<T> {
     const res = await fetch(path, {
         method: data ? 'POST' : 'GET',
         headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
+            ...(staffTab ? { 'X-Staff-Tab': staffTab } : {}),
             'X-CSRF-TOKEN': document.querySelector<HTMLMetaElement>(
                 'meta[name=csrf-token]',
             )!.content,

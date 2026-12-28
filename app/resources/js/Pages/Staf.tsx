@@ -29,6 +29,25 @@ import {
 } from '../staff/shared'
 import { Overview, Directory, Settings, Report } from '../staff/Admin'
 import { Queue, Kitchen } from '../staff/Orders'
+
+const storageKey = 'kopikita.staff.tab'
+
+// A new window can inherit a copy of the opener's sessionStorage.
+// Only a reload of the staff page should restore the previous login.
+function restoreLogin() {
+    const [navigation] = performance.getEntriesByType('navigation')
+    if ((navigation as PerformanceNavigationTiming)?.type === 'reload') {
+        return sessionStorage.getItem(storageKey)
+    }
+    sessionStorage.removeItem(storageKey)
+    return null
+}
+
+function endLogin() {
+    sessionStorage.removeItem(storageKey)
+    location.reload()
+}
+
 const icons: Record<string, LucideIcon> = {
     Ringkasan: LayoutDashboard,
     Antrean: ClipboardList,
@@ -48,7 +67,8 @@ const logo = (
 )
 
 export default function Staf() {
-    const [p, show] = useState<Panel | null>(),
+    const [staffTab] = useState(restoreLogin)
+    const [p, show] = useState<Panel | null | undefined>(staffTab ? undefined : null),
         [orderId, focusOrder] = useState<number>(),
         [date, setDate] = useState(''),
         [tab, select] = useState(''),
@@ -57,11 +77,16 @@ export default function Staf() {
         [message, notify] = useState(''),
         [offline, network] = useState(false)
     useEffect(() => {
+        if (!staffTab) return
         let live = true,
             timer: number
         async function load() {
             try {
-                const res = await api<Panel>('/panel?date=' + date)
+                const res = await api<Panel>(
+                    '/panel?date=' + date,
+                    undefined,
+                    staffTab ?? undefined,
+                )
                 if (!live) return
                 show(res)
                 network(false)
@@ -72,7 +97,7 @@ export default function Staf() {
                     msg === 'Masuk kembali' ||
                     msg === 'Hak akses tidak sesuai.'
                 ) {
-                    show(null)
+                    endLogin()
                     return
                 }
                 network(true)
@@ -84,7 +109,7 @@ export default function Staf() {
             live = false
             clearTimeout(timer)
         }
-    }, [date, version])
+    }, [date, version, staffTab])
     useEffect(() => {
         if (message) {
             const t = setTimeout(() => notify(''), 2600)
@@ -98,9 +123,15 @@ export default function Staf() {
         warn('')
         notify('')
         try {
-            await api(path, data)
-            if (path === '/masuk' || path === '/keluar') {
+            if (path === '/masuk') {
+                const result = await api<{ tab: string }>(path, data)
+                sessionStorage.setItem(storageKey, result.tab)
                 location.reload()
+                return true
+            }
+            await api(path, data, staffTab ?? undefined)
+            if (path === '/keluar') {
+                endLogin()
                 return true
             }
             refresh((v) => v + 1)

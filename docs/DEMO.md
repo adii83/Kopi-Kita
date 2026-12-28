@@ -2,7 +2,7 @@
 
 ## Sebelum presentasi
 
-Dari akar proyek, jalankan docker compose up -d. Jika aset berubah, jalankan npm.cmd run build di app. Gunakan akun lokal yang sudah dibuat dan profil browser terpisah untuk pelanggan, kasir, barista dan admin. Jangan tampilkan file akun di proyektor. Transaksi manual pada layanan utama masuk laporan.
+Dari akar proyek, jalankan docker compose up -d. Jika aset berubah, jalankan npm.cmd run build di app. Buka pelanggan, kasir, barista dan admin di tab berbeda pada profil browser yang sama. Masuk dengan akun lokal sesuai peran di setiap tab /staf. Refresh mempertahankan akun tab tersebut. Membuka /staf lewat navigasi baru meminta login kembali. Jangan tampilkan file akun di proyektor. Transaksi manual pada layanan utama masuk laporan.
 
 ## Urutan demo web
 

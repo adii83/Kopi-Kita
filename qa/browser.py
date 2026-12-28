@@ -30,10 +30,12 @@ def click(page, label):
 
 def test(pw, credentials):
     browser = pw.chromium.launch()
+    context = browser.new_context(reduced_motion='reduce')
     errors = []
 
     def new(width=1280):
-        p = browser.new_page(viewport={'width': width, 'height': 860}, reduced_motion='reduce')
+        p = context.new_page()
+        p.set_viewport_size({'width': width, 'height': 860})
         p.set_default_timeout(16000)
         p.on('pageerror', lambda e: errors.append(str(e)))
         p.on('response', lambda r: errors.append(r.status) if r.status >= 500 else None)
@@ -46,7 +48,7 @@ def test(pw, credentials):
         p.locator('[name=email]').fill(account)
         p.locator('[name=password]').fill(credentials[account])
         click(p, 'Masuk')
-        p.locator('.rail').wait_for()
+        p.locator('.work.' + role).wait_for()
         return p
 
     try:
@@ -79,6 +81,22 @@ def test(pw, credentials):
         c.reload()
         c.locator('.score strong').wait_for()
         admin = staff('admin')
+        for page, role in [(admin, 'admin'), (bar, 'barista'), (k, 'kasir')]:
+            page.reload()
+            page.locator('.work.' + role).wait_for()
+        assert admin.request.get(url+'/panel', headers={'Accept':'application/json'}).status == 401
+        admin_tab = admin.evaluate("sessionStorage.getItem('kopikita.staff.tab')")
+        other = browser.new_context()
+        try:
+            assert other.request.get(url+'/panel', headers={
+                'Accept': 'application/json', 'X-Staff-Tab': admin_tab,
+            }).status == 401
+        finally:
+            other.close()
+        with admin.expect_popup() as popup:
+            admin.evaluate("window.open('/staf', '_blank')")
+        popup.value.locator('[name=email]').wait_for()
+        popup.value.close()
         click(admin, 'Kedai')
         admin.get_by_label('Nomor meja').select_option('3')
         assert admin.locator('.codes a').get_attribute('href') == url+'/meja/3#menu'
@@ -88,9 +106,18 @@ def test(pw, credentials):
         assert '24000' in download.value.path().read_text()
         click(k, 'Tutup shift')
         k.get_by_text('Buka shift', exact=True).wait_for()
-        for p in [admin, k, bar]:
+        for p, role in [(admin, 'admin'), (k, 'kasir'), (bar, 'barista')]:
+            p.reload()
+            p.locator('.work.' + role).wait_for()
+            tab = p.evaluate("sessionStorage.getItem('kopikita.staff.tab')")
             click(p, 'Keluar')
             p.locator('[name=email]').wait_for()
+            assert p.request.get(url+'/panel', headers={
+                'Accept': 'application/json', 'X-Staff-Tab': tab,
+            }).status == 401
+        c.reload()
+        click(c, 'Pesanan saya')
+        c.locator('.journey').wait_for()
         assert not errors, errors
         print('OK: pelanggan, kasir, barista, admin, pembayaran, status, ulasan, QR dan laporan')
     finally:
